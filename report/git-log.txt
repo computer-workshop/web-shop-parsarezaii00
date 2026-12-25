@@ -1,0 +1,29 @@
+*   475aa07 merge: integrate docs/finalization
+|\  
+| * e08bfe0 docs: finalize project documentation
+|/  
+*   5887ab4 merge: integrate feat/orders-responsive
+|\  
+| * fe7fc31 feat(orders): add orders page and responsive layout
+|/  
+*   034bac1 merge: integrate feat/cart-payment-flow
+|\  
+| * e7e15e4 feat(cart): build cart and checkout flow
+|/  
+*   db55e27 merge: integrate feat/product-details
+|\  
+| * a071ae1 feat(product): add product details page
+|/  
+*   9df9478 merge: integrate feat/products-page
+|\  
+| * d79314b feat(products): create product listing page
+|/  
+*   62be7fa merge: integrate style/home-page-css
+|\  
+| * 8ad4c33 style(home): implement responsive homepage design
+|/  
+*   6afe241 merge: integrate feat/home-page-html
+|\  
+| * da7ba17 feat(home): add homepage structure
+|/  
+* 36b55c6 chore: initialize project structure
