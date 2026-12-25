@@ -1,0 +1,8 @@
+  docs/finalization
+  feat/cart-payment-flow
+  feat/home-page-html
+  feat/orders-responsive
+  feat/product-details
+  feat/products-page
+* main
+  style/home-page-css
