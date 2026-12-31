@@ -1,9 +1,9 @@
-```javascript
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const variantField = document.getElementById("product-variant-field");
     const specsSection = document.getElementById("product-specs-section");
-    
+
     if (variantField) {
         variantField.style.display = "none";
     }
@@ -12,9 +12,20 @@ document.addEventListener("DOMContentLoaded", () => {
         specsSection.style.display = "none";
     }
 
-    const product = JSON.parse(localStorage.getItem("selectedProduct"));
+    let product;
 
-    if (!product) {
+    try {
+        const savedProduct = localStorage.getItem("selectedProduct");
+
+        if (!savedProduct) {
+            console.error("محصولی انتخاب نشده است.");
+            return;
+        }
+
+        product = JSON.parse(savedProduct);
+
+    } catch (error) {
+        console.error("خطا در دریافت اطلاعات محصول:", error);
         return;
     }
 
@@ -56,31 +67,34 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (price) {
-        price.textContent = product.price.toLocaleString("en-US") + " تومان";
+        price.textContent =
+            Number(product.price).toLocaleString("en-US") + " تومان";
     }
 
     if (breadcrumb) {
         breadcrumb.lastChild.textContent = " / " + product.name;
     }
 
-    if (specsTable && product.specs) {
+    if (specsTable) {
         specsTable.innerHTML = "";
 
-        product.specs.forEach((spec) => {
-            const row = document.createElement("tr");
+        if (isLaptop && Array.isArray(product.specs)) {
+            product.specs.forEach((spec) => {
 
-            const heading = document.createElement("th");
-            heading.textContent = spec[0];
+                const row = document.createElement("tr");
 
-            const value = document.createElement("td");
-            value.textContent = spec[1];
+                const heading = document.createElement("th");
+                heading.textContent = spec[0];
 
-            row.appendChild(heading);
-            row.appendChild(value);
+                const value = document.createElement("td");
+                value.textContent = spec[1];
 
-            specsTable.appendChild(row);
-        });
+                row.appendChild(heading);
+                row.appendChild(value);
+
+                specsTable.appendChild(row);
+            });
+        }
     }
 
 });
-```
