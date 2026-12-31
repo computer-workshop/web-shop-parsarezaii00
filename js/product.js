@@ -1,8 +1,33 @@
+```javascript
 document.addEventListener("DOMContentLoaded", () => {
+
+    const variantField = document.getElementById("product-variant-field");
+    const specsSection = document.getElementById("product-specs-section");
+    
+    if (variantField) {
+        variantField.style.display = "none";
+    }
+
+    if (specsSection) {
+        specsSection.style.display = "none";
+    }
+
     const product = JSON.parse(localStorage.getItem("selectedProduct"));
 
     if (!product) {
         return;
+    }
+
+    const isLaptop = Number(product.id) === 1;
+
+    if (isLaptop) {
+        if (variantField) {
+            variantField.style.display = "";
+        }
+
+        if (specsSection) {
+            specsSection.style.display = "";
+        }
     }
 
     const image = document.querySelector(".detail-layout > img");
@@ -56,4 +81,6 @@ document.addEventListener("DOMContentLoaded", () => {
             specsTable.appendChild(row);
         });
     }
+
 });
+```
